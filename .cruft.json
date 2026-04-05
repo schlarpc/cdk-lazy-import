@@ -1,0 +1,16 @@
+{
+  "template": "https://github.com/schlarpc/python-base-flake",
+  "commit": "2785febd62863688209c532d10a35d5b9ccd7fb2",
+  "checkout": "template",
+  "context": {
+    "cookiecutter": {
+      "project_name": "cdk-lazy-import",
+      "module_name": "cdk_lazy_import",
+      "_template": "https://github.com/schlarpc/python-base-flake",
+      "_output_dir": "/home/schlarpc",
+      "_repo_dir": "/home/schlarpc/.cookiecutters/python-base-flake",
+      "_checkout": "template"
+    }
+  },
+  "directory": null
+}

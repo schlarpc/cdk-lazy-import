@@ -1,0 +1,74 @@
+[project]
+name = "cdk-lazy-import"
+version = "1.0.0"
+description = "Lazy-load aws_cdk submodules to speed up CDK synth"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/schlarpc/cdk-lazy-import"
+Repository = "https://github.com/schlarpc/cdk-lazy-import"
+Issues = "https://github.com/schlarpc/cdk-lazy-import/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel.force-include]
+"cdk_lazy_import.pth" = "cdk_lazy_import.pth"
+
+[dependency-groups]
+dev = [
+    "aws-cdk-lib>=2.248.0",
+    "cruft[pyproject]>=2.16.0",
+    "mypy>=1.16.1",
+    "myst-parser>=4.0.1",
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.12.0",
+    "sphinx>=8.2.3",
+    "sphinx-autoapi>=3.6.0",
+]
+
+[tool.coverage]
+html.directory = "docs/generated/coverage"
+report.show_missing = true
+run.source_pkgs = ["cdk_lazy_import"]
+run.branch = true
+xml.output = "docs/generated/coverage/coverage.xml"
+
+[tool.cruft]
+skip = [".git", "tests"]
+
+[tool.mypy]
+check_untyped_defs = true
+files = ["src", "tests"]
+ignore_missing_imports = true
+no_implicit_optional = true
+pretty = true
+show_error_codes = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+addopts = "--cov --cov-report html --cov-report xml"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 99
+src = ["src", "tests"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
