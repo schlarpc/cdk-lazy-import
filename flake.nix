@@ -273,7 +273,7 @@
                 enable = true;
                 name = "pytest";
                 package = venvDevelopment;
-                entry = "${pkgs.bash}/bin/bash -c 'REPO_ROOT=\"\${REPO_ROOT:=$PWD}\" ${package}/bin/pytest'";
+                entry = "${pkgs.bash}/bin/bash -c 'REPO_ROOT=\"\${REPO_ROOT:=$PWD}\" PATH=\"${pkgs.nodejs}/bin:\$PATH\" ${package}/bin/pytest'";
                 pass_filenames = false;
                 files = "^(src|tests)/";
               };
